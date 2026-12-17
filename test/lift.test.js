@@ -5,7 +5,7 @@
 // jars left out, and the sim: unlock, chapters and which paintings are open,
 // moves, undo, the spare bench spot, the pay (coins and stock, capacity and
 // keep respected, repeats), the hooks, the save round trip mid-painting, old
-// saves, Renovate, the balance.
+// saves (0.6.0 saves on the mixed batch 2 rooms of 0.7.0 too), Renovate, the balance.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as R from '../src/puzzles/lift.js';
@@ -318,6 +318,35 @@ test('chapters: paintings open in order inside a chapter, a chapter once the one
   for (const id of LEVEL_IDS) all.lift.done[id] = 1;
   assert.equal(T.nextLevelId(all, LEVEL_IDS[LEVEL_IDS.length - 1]), 'sun');
   assert.ok(LEVEL_IDS.every((id) => T.paintingOpen(all, id)));
+});
+
+test('0.7.0 mixes the batch 2 rooms: a 0.6.0 save keeps every mark by id, and its game where the painting was not re-dealt', () => {
+  // In 0.6.0 chapter 11 was the orchard: these nine, in this order.
+  const orchard = ['cherriesplate', 'blackberries', 'grapes', 'orange', 'bittenapple', 'carrot', 'bowlblueberries', 'bananas', 'redcurrants'];
+  const s = opened();
+  for (const id of LEVEL_IDS.slice(0, 104)) s.lift.done[id] = 1;
+  for (const id of orchard) s.lift.done[id] = 1;
+  s.lift.cur = 'quince'; // the first of 0.6.0's chapter 12, under way
+  s.lift.game = { level: 'quince', sig: levelById('quince').sig, moves: levelById('quince').solution.split(' ').slice(0, 4), paid: false };
+  const back = deserialize(serialize(s, NOW), NOW);
+  T.ensureLift(back);
+  assert.equal(Object.keys(back.lift.done).length, 113, 'every mark is kept');
+  assert.ok(back.lift.game && back.lift.game.moves.length === 4, 'her game on the easel is kept');
+  for (const id of [...orchard, 'quince']) assert.ok(T.paintingOpen(back, id), `${id} stays open`);
+  assert.ok(T.chapterOpen(back, 10), 'the first mixed room is open');
+  const nx = T.continueId(back);
+  assert.equal(nx, 'quince');
+  back.lift.done.quince = 1; // lifted it
+  back.lift.game = null;
+  const after = T.continueId(back);
+  assert.ok(T.paintingOpen(back, after) && !back.lift.done[after], 'then on to an open painting she has not lifted');
+  // A game on a painting that was re-dealt for readability is set aside (its marks stay).
+  const r = opened();
+  r.lift.done.honeydipper = 1;
+  r.lift.game = { level: 'honeydipper', sig: 'old-0.6.0', moves: [], paid: false };
+  T.ensureLift(r);
+  assert.equal(r.lift.game, null);
+  assert.equal(r.lift.done.honeydipper, 1);
 });
 
 test('saves from before the chapters keep the done marks of the first 27 by id, and their game', () => {

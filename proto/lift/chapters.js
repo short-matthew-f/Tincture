@@ -9,6 +9,7 @@ import { ART_IMPORTED } from './art-imported.js';
 import { ART_BATCH2 } from './art-batch2.js';
 import { BOOK2, slotSize } from './book-batch2.js';
 import { PALETTE } from './palette.js';
+import { ROOMS2 } from './rooms-batch2.js';
 
 // Pictures composed by art-gen.mjs, plus any imported from painted sources by
 // import-art.mjs (an imported picture with the same id wins).
@@ -199,7 +200,8 @@ const WINTER_ROWS = [
 const WINTER = slots({ from: 0.2, to: 0.01 }, WINTER_ROWS);
 
 // ---- chapters 11 to 50: the batch 2 paintings (book-batch2.js) ----
-// Each chapter borrows the mechanics of one of chapters 4 to 10 in turn (its
+// PLANNED in themed chapters (two a theme), then HUNG in mixed rooms (below).
+// Each planned chapter borrows the mechanics of one of chapters 4 to 10 in turn (its
 // knobs, slot by slot, stretched to the chapter's length), sizes its pictures
 // 18x24 up to 27x36 (slotSize), and eases its clear-rate range: the first
 // chapter of a theme from 0.45 to 0.05, the second from 0.35 to 0.03, so the
@@ -216,12 +218,33 @@ const BATCH2 = BOOK2.map((ch, k) => {
     const { lanes = 4, slots: belt, bench, ...gen } = rows[Math.round(f * (rows.length - 1))][3];
     return {
       id: it.id, name: it.name, noun: it.noun, lanes, ...(belt ? { slots: belt } : {}), ...(bench ? { bench } : {}),
-      size: [W, H], art: ART_BATCH2[it.id].split('/').map(unrun), batch2: true,
+      size: [W, H], art: ART_BATCH2[it.id].split('/').map(unrun), batch2: true, readable: true,
       gen: { target: r3(range.from * (range.to / range.from) ** f), future: r3(0.15 + 0.3 * f), caps: CAPS[W], ...gen },
     };
   });
-  return { id: ch.id, name: ch.name, line: ch.line, defs };
+  return { id: ch.id, theme: ch.theme, band: k % 2, defs };
 });
+
+// Hung in mixed rooms (0.7.0, Matthew: "shuffle painting order"): the wall
+// order lives in rooms-batch2.js, written once by plan-rooms.mjs with
+// interleave.js. Every painting keeps its planned size, knobs and lanes (so its
+// signature and saves hold); each room keeps its planned length and band (the
+// gentler first-of-a-theme range or the firmer second one, alternating as
+// planned) and takes paintings of nearly the same planned place from different
+// themes, so it still opens gently and climbs, and no two neighbours on the wall
+// share a theme. Rooms have soft house names; the line names three paintings.
+// The order is data, not recomputed: a shipped painting's room never moves just
+// because interleave.js changed.
+export const BATCH2_PLAN = BATCH2;
+const PLANNED = new Map(BATCH2.flatMap((ch) => ch.defs.map((d) => [d.id, d])));
+// (ROOMS2 null: not planned yet, so plan-rooms.mjs can run; nothing hangs.)
+const ROOMS_BATCH2 = (ROOMS2 || []).map(({ id, name, line, ids }) => ({ id, name, line, defs: ids.map((x) => {
+  const d = PLANNED.get(x);
+  if (!d) throw new Error(`rooms-batch2.js: ${x} is not a planned batch 2 painting`);
+  PLANNED.delete(x);
+  return d;
+}) }));
+if (ROOMS2 && PLANNED.size) throw new Error(`rooms-batch2.js: not hung: ${[...PLANNED.keys()].join(', ')}`);
 
 // The gallery wall's rooms. A chapter opens once every painting of the one
 // before is lifted; inside a chapter, each painting opens once the one before it
@@ -237,7 +260,7 @@ const BOOK = [
   { id: 'water', name: 'By the water', line: 'Boats, swans and the things that live in the shallows.', defs: WATER },
   { id: 'woodland', name: 'Woodland and autumn', line: 'Acorns, robins and a walk through the falling leaves.', defs: WOODLAND },
   { id: 'winter', name: 'Winter evenings', line: 'Candlelight, snow, and a carousel at the winter fair.', defs: WINTER },
-  ...BATCH2,
+  ...ROOMS_BATCH2,
 ];
 
 export const LEVEL_DEFS = BOOK.flatMap((ch) => ch.defs.map((d) => ({ ...d, chapter: ch.id })));

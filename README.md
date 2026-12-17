@@ -111,6 +111,22 @@ and its offline cache: https://short-matthew-f.github.io/Tincture/proto/
 
 ## Status
 
+- **0.7.0** (playtest: "some images seem to have only one solution path" and
+  "shuffle painting order"): the Lifting Table's chapters 11 to 50 hang the
+  themes mixed. Each room keeps its length and its gentle-to-planning climb,
+  but takes its paintings from different themes (no two neighbours share
+  one), under soft house names ("The long gallery", "The morning room", …);
+  the order is data (`proto/lift/rooms-batch2.js`, written once by
+  `plan-rooms.mjs` with `interleave.js`, reusable for later batches). The
+  generator no longer keeps the most trap-heavy layout blindly: a batch 2
+  painting must pass a readability gate (`proto/lift/narrow.mjs`: at most a
+  quarter of its "which jar next" choices with a single move that keeps it
+  clearable, at most 20 traps the table can't point out at once). The 25
+  paintings that failed it are re-dealt (forced choices 31% → 13%, unseen
+  traps 12 → 4 and trap steps 30 → 17 on average, casual clear rates still
+  near their targets). Saves keep every
+  mark by id and the first 104 paintings are untouched; a game in progress on
+  one of the 25 re-dealt paintings starts that painting afresh.
 - **0.6.0** (390 new paintings): the Lifting Table grows to 494 paintings in
   50 chapters. Forty new rooms, two per theme (the orchard, the vegetable
   patch, flowers, little creatures, farm animals, the farmyard, the woods,

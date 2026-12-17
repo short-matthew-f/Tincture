@@ -12,6 +12,8 @@ import { ART as ART_GEN } from '../lift/art.js';
 import { ART_IMPORTED } from '../lift/art-imported.js';
 import { ART_BATCH2 } from '../lift/art-batch2.js';
 import { QUEUES } from '../lift/queues.js';
+import { BOOK2 } from '../lift/book-batch2.js';
+import { interleaveRooms, roomLine } from '../lift/interleave.js';
 import { decodePNG, encodePNG, importPNG, quantize, downsample } from '../lift/import-art.mjs';
 import { deflateSync } from 'node:zlib';
 
@@ -168,6 +170,34 @@ test('chapters 11 to 50 (batch 2): each opens gently and climbs to a painting th
     assert.ok(st[st.length - 1].casual <= 0.15, `${c.id}: its last painting needs planning`);
     assert.ok(st[0].casual >= 0.25, `${c.id}: its first painting is gentle`);
   }
+});
+
+test('chapters 11 to 50 hang the themes mixed: no theme twice in a room, never two neighbours of one theme, each painting near its planned place', () => {
+  const themeOf = {}, rankOf = {};
+  for (const ch of BOOK2) ch.items.forEach((it, i) => { themeOf[it.id] = ch.theme; rankOf[it.id] = i / (ch.items.length - 1); });
+  const ids = LEVELS.slice(104).map((L) => L.id);
+  assert.deepEqual(ids.slice().sort(), Object.keys(themeOf).sort(), 'every batch 2 painting hangs once');
+  for (let i = 1; i < ids.length; i++) assert.notEqual(themeOf[ids[i]], themeOf[ids[i - 1]], `${ids[i - 1]} and ${ids[i]} share a theme`);
+  CHAPTERS.slice(10).forEach((c, k) => {
+    const ls = LEVELS.slice(c.from, c.to);
+    assert.equal(new Set(ls.map((L) => themeOf[L.id])).size, ls.length, `${c.id}: one painting a theme`);
+    assert.equal(c.to - c.from, BOOK2[k].items.length, `${c.id} keeps the planned room length`);
+    ls.forEach((L, i) => assert.ok(Math.abs(rankOf[L.id] - i / (ls.length - 1)) <= 0.15, `${L.id} hangs near its planned place`));
+    assert.ok(!/orchard|garden|flower|seaside|toys/i.test(c.name), `${c.id}: a house name, not a theme`);
+  });
+});
+
+test('interleaveRooms is deterministic and keeps each planned definition', () => {
+  const ch = (id, theme, band, n) => ({ id, theme, band, defs: Array.from({ length: n }, (_, i) => ({ id: `${id}-${i}`, name: `${theme} ${i}` })) });
+  const plan = 'abcdef'.split('').flatMap((t) => [ch(`${t}1`, t, 0, 4), ch(`${t}2`, t, 1, 4)]);
+  const one = interleaveRooms(plan, { seed: 3 }), two = interleaveRooms(plan, { seed: 3 });
+  assert.deepEqual(one, two);
+  assert.deepEqual(one.map((r) => r.defs.length), plan.map((c) => c.defs.length));
+  for (const r of one) assert.equal(new Set(r.themes).size, r.themes.length, 'one painting a theme in each room');
+  assert.notDeepEqual(one.map((r) => r.from), plan.map((c) => c.defs.map(() => c.id)), 'the themes are mixed');
+  // each room keeps its band, and the paintings keep their objects
+  one.forEach((r, k) => r.defs.forEach((d) => assert.ok(plan.some((p) => p.band === plan[k].band && p.defs.includes(d)))));
+  assert.equal(roomLine([{ name: 'Plum' }, { name: 'Guitar' }, { name: 'Snow globe' }, { name: 'Kite' }]), 'Plum, guitar, snow globe and one more, side by side.');
 });
 
 test('stored casual rates are honest (recomputed for two levels)', () => {
