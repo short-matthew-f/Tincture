@@ -1,6 +1,6 @@
 # Lifting Table art, batch 3 (source images only)
 
-1000 slots, 999 painted sources for art-batch3.json (this branch), one per item, 384x512 8-bit non-interlaced RGB PNG, named by the
+1000 slots, 998 painted sources for art-batch3.json (this branch), one per item, 384x512 8-bit non-interlaced RGB PNG, named by the
 sheet's `file`. Never merged into main.
 
 Made like batch 2: Krea 2 Turbo (8 steps, 768x1024, Lanczos down to 384x512), two takes an item (seed 7501 = the sheet prompt, seed 7502 =
@@ -11,20 +11,20 @@ was painted for the kept take, and `seed` says which take.
 
 ## Subjects
 
-64 themes (count): orchard 24, vegpatch 14, flowers 28, bugs 12, farm 4, farmyard 8, woodland 14, birds 28, pond 10, seaside 13, undersea 21, baking 15, pantry 8, textiles 9, village 9, weather 5, travel 4, toys 22, seasons 13, music 35, kitchen 30, vehicles 31, dinos 17, space 20, camping 17, shed 14, buildings 20, sweets 20, sports 26, jungle 27, arctic 19, desert 24, school 19, bathtime 14, savanna 23, pets 24, bedtime 15, fairytale 19, breakfast 8, dressup 35, circus 11, construction 17, playground 12, plants 6, outback 21, artroom 10, cafe 26, treasure 12, shapes 14, boats 18, spooky 10, east 15, knights 13, clocks 7, containers 8, winter 7, alpine 9, doctor 5, workshop 9, wardrobe 9, home 13, puddings 11, gadgets 10, nursery 8
+64 themes (count): orchard 24, vegpatch 14, flowers 28, bugs 12, farm 4, farmyard 8, woodland 14, birds 28, pond 10, seaside 13, undersea 21, baking 15, pantry 8, textiles 9, village 9, weather 5, travel 4, toys 22, seasons 13, music 35, kitchen 30, vehicles 31, dinos 17, space 20, camping 17, shed 14, buildings 20, sweets 20, sports 26, jungle 27, arctic 19, desert 24, school 19, bathtime 14, savanna 23, pets 24, bedtime 15, fairytale 19, breakfast 8, dressup 35, circus 11, construction 17, playground 12, plants 6, outback 21, artroom 10, cafe 26, treasure 12, shapes 14, boats 17, spooky 10, east 15, knights 13, clocks 7, containers 8, winter 7, alpine 9, doctor 5, workshop 9, wardrobe 9, home 13, puddings 11, gadgets 10, nursery 8
 
 ## Status (per item in the sheet)
 
-- `kept` 715: first pick passed review.
+- `kept` 713: first pick passed review.
 - `redone` 112: reworded and repainted (same subject).
-- `swapped` 172: subject replaced (same n and filename; the sheet has the new name and subject).
-- `empty` 1: **852** (boats). Its last swap (Lilo) painted as a beach ball, which is an existing subject; no file, left out of `order`.
+- `swapped` 173: subject replaced after painting (same n and filename; the sheet has the new name and subject).
+- `empty` 2: **850** and **852** (both boats). Their last tries (fishing boat, swim fins) converted to blobs; no file, left out of `order`.
 
-Every pick was eyeballed on conversion sheets (painting, 18x24, 27x36); repainted items went through a second review pass until they read.
+Every one of the 1000 slots was eyeballed on conversion sheets (painting, 18x24, 27x36), and every repaint went through its own review pass.
 
 ## Order suggestion
 
-`order` lists the 999 painted items: seeded shuffle (seed 3003), no two neighbours from the same theme.
+`order` lists the 998 painted items: seeded shuffle (seed 3003), no two neighbours from the same theme.
 
 ## Look-alikes to watch when planning chapters
 
@@ -57,7 +57,7 @@ both in one chapter at one size. 47 pairs in all; the ones at 0.65 or more:
 - 303 Oven glove ~ 310 Tea towel (0.65)
 Across themes there are many more (generic one-colour blobs); those only matter if a chapter mixes themes.
 
-## Swaps (n: original -> final subject)
+## Swaps (n: original -> final subject; 183 slots)
 
 - 13 Lemon tree -> Orange tree
 - 37 Brussels sprout stalk -> Rhubarb
@@ -67,6 +67,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 61 Snapdragon -> Poinsettia
 - 64 Nasturtium -> Ranunculus
 - 72 Cicada -> Weevil
+- 73 Grasshopper -> Velvet mite [swapped before the full run]
 - 77 Millipede -> Glow-worm
 - 78 Tarantula -> Scarab (via Shield bug)
 - 79 Guinea fowl -> Pig trough (via Mule, Bale of wool)
@@ -79,6 +80,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 103 Wildcat -> Bracket fungus (via Stoat)
 - 105 Blue jay -> Partridge
 - 106 Hummingbird -> Ptarmigan
+- 107 Stork -> Stork on its nest [swapped before the full run]
 - 108 Hoopoe -> Feather duster (via Rhea)
 - 112 Blue tit -> Duck decoy
 - 113 Chaffinch -> Feather
@@ -86,8 +88,10 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 117 Nuthatch -> Waxwing
 - 118 Ostrich -> Wood duck (via Ostrich egg cup, Hen)
 - 119 Bee-eater -> Sunbird
+- 120 Spoonbill -> Turaco [swapped before the full run]
 - 121 Cassowary -> Kea (via Robin)
-- 122 Lorikeet -> Bird whistle (via Weaver nest)
+- 122 Scarlet ibis -> Bird whistle (via Lorikeet, Weaver nest)
+- 124 Red-crowned crane -> Red grouse [swapped before the full run]
 - 127 Shoebill -> Gosling
 - 128 Blue-footed booby -> Frigatebird
 - 129 Gannet -> Kakapo
@@ -110,6 +114,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 211 Bus shelter -> Litter bin
 - 219 Cloud -> Weather house
 - 221 Sun behind a cloud -> Barometer (via Ice block)
+- 236 Hobby horse -> Wooden horse on wheels [swapped before the full run]
 - 237 Kaleidoscope -> Pinwheel
 - 238 Hand puppet -> Sock puppet
 - 263 French horn -> Loudspeaker
@@ -142,6 +147,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 419 Sundial -> Grow bag (via Garden trowel)
 - 423 Garden kneeler -> Seed packet
 - 439 Leaning tower -> Oast house
+- 441 Igloo -> Arctic char
 - 454 Ice cream sundae -> Bag of sweets (via Chocolate coin)
 - 459 Banana split -> Choc ice
 - 461 Gumball machine -> Sherbet dip (via Jelly baby)
@@ -170,6 +176,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 601 Warthog -> Watering hole (via Toy zebra)
 - 602 Gazelle -> Calabash (via Bushbaby)
 - 609 Aardvark -> Woven basket
+- 610 Secretary bird -> Agama lizard [swapped before the full run]
 - 612 Hyena -> Baobab fruit
 - 613 Wildebeest -> Marula fruit
 - 614 Okapi -> Honey badger (via Hippo calf)
@@ -192,6 +199,7 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 743 Skip -> Builder's skip
 - 748 Seesaw -> Ball pit
 - 749 Sandpit -> Spinning cups (via Swing seat)
+- 752 Tyre swing -> Turtle sandpit [swapped before the full run]
 - 769 Emu -> Kangaroo sign
 - 770 Kookaburra -> Bush hat
 - 773 Frilled lizard -> Thorny devil
@@ -208,8 +216,9 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 814 Curry -> Kebab
 - 831 Locket -> Brooch
 - 849 Kayak -> Life jacket
-- 852 Longship -> Lilo (via Yacht, Ship's wheel, Banana boat) [EMPTY]
-- 860 Container ship -> Sea chest (via Ship's bell)
+- 850 Gondola -> EMPTY (tried Fishing boat)
+- 852 Longship -> EMPTY (tried Yacht, Ship's wheel, Banana boat, Lilo, Swim fins)
+- 860 Container ship -> Life raft (via Ship's bell, Sea chest)
 - 861 Dragon boat -> Porthole (via Paddle steamer, Sailor hat)
 - 865 Aircraft carrier -> Pedalo
 - 881 Bento box -> Dango
@@ -229,7 +238,8 @@ Across themes there are many more (generic one-colour blobs); those only matter 
 - 943 Vice -> Plunger
 - 944 Spirit level -> Glue gun
 - 958 Poncho -> Skirt
-- 965 Rag rug -> Goldfish bowl
+- 965 Umbrella stand -> Goldfish bowl (via Rag rug)
+- 969 Rocking chair -> Pouffe [swapped before the full run]
 - 970 Dustpan and brush -> Doormat
 - 995 Dummy -> Sippy cup
 
