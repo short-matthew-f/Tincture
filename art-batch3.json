@@ -14075,7 +14075,7 @@
  ],
  "delivered": {
   "branch": "lift-art-batch3",
-  "commit": null,
+  "commit": "4135f32f5112be6f49ca95887c5412b588e69718",
   "folder": "src-png",
   "convert": {
    "size": [
